@@ -47,4 +47,8 @@ En mi servidor monto dos bibliotecas desde `/data/sincronizar` (la carpeta que s
 
 ## Backups
 
-Carpeta `./config` (usuarios, bibliotecas y base de datos de metadatos). Los medios no se tocan: se respaldan con Syncthing.
+Carpeta `./config` (usuarios, bibliotecas y base de datos de metadatos), respaldada diariamente con **Restic** cifrado hacia Google Drive previa copia consistente de sus bases SQLite con `sqlite3 .backup`. Los medios no se tocan: se sincronizan con Syncthing.
+
+## Registro de cambios
+
+- 2026-12-09: imagen fijada en `jellyfin/jellyfin:12.4` y copia consistente diaria con `sqlite3 .backup` + Restic.

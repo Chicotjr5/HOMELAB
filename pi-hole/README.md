@@ -28,7 +28,7 @@ En mi servidor el panel web no está en el puerto 80 (ocupado por otro proceso),
    cp .env.example .env   # editar y poner contraseña fuerte
    ```
 
-2. Reservar el puerto 53: el resolved de Ubuntu suele escuchalo. Desactivarlo:
+2. Reservar el puerto 53: el resolved de Ubuntu suele escucharlo. Desactivarlo:
 
    ```bash
    sudo nano /etc/systemd/resolved.conf   # DNSStubListener=no
@@ -56,4 +56,9 @@ En mi servidor el panel web no está en el puerto 80 (ocupado por otro proceso),
 
 ## Backups
 
-Copiar `etc-pihole/` (contiene listas, grupos, ajustes y la base de datos de consultas).
+Copiar `etc-pihole/` (contiene listas, grupos, ajustes y la base de datos de consultas). El respaldo diario automático incluye copia consistente de sus bases SQLite con `sqlite3 .backup` y subida cifrada con **Restic** a Google Drive.
+
+## Registro de cambios
+
+- 2026-12-09: actualizado a `pihole/pihole:2026.11.0` y copia consistente diaria de SQLite + Restic.
+- 2026-10-10: la contraseña de la web/API (`FTLCONF_webserver_api_password`) pasa de `docker-compose.yml` a `.env` como `PIHOLE_WEBPASSWORD`, con permisos 600. Migración verificada; instalada el 2026-10-11. Ver [registro del homelab](../README.md#registro-de-cambios).

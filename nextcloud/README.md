@@ -46,6 +46,11 @@ Como nube personal accesible desde casa (LAN) y desde cualquier sitio vía Tails
 
 ## Backups
 
-Carpeta `/data/nextcloud` (datos + config + apps) y la base de datos SQLite interna (`data/nextcloud.db`).
+Carpeta `/data/nextcloud` (datos + config + apps) y la base de datos SQLite interna (`data/nextcloud.db`). El backup diario activa `occ maintenance:mode --on` antes de respaldar con **Restic** cifrado hacia Google Drive (restaurándolo al finalizar).
 
 > Nota: la imagen oficial usa SQLite por defecto, suficiente para mi caso. Para más rendimiento, se puede migrar a MariaDB/Postgres añadiendo un servicio al compose.
+
+## Registro de cambios
+
+- 2026-12-09: migración completada a `nextcloud:35.0.3` y respaldo diario automatizado activando `occ maintenance:mode --on` + Restic.
+- 2026-10-10: la contraseña del admin (`NEXTCLOUD_ADMIN_PASSWORD`) pasa de `docker-compose.yml` a `.env` con permisos 600. Migración verificada; instalada el 2026-10-11. Ver [registro del homelab](../README.md#registro-de-cambios).
