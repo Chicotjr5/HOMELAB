@@ -1,7 +1,7 @@
 # docker-compose.yml
 services:
   jellyfin:
-    image: jellyfin/jellyfin
+    image: jellyfin/jellyfin:12.4
     container_name: jellyfin
     restart: unless-stopped
     ports:
