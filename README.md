@@ -48,7 +48,7 @@ Administro el servidor desde mi PC y mi móvil usando una conexión SSH.
  [Otros equipos] ─┘
 ```
 
-Además uso `tailscale serve`/`funnel` y certificados TLS de Tailscale (`*.<tailnet>.ts.net`) para exponer con HTTPS algún servicio concreto (p. ej. Vaultwarden). Detalles en [tailscale/README.md](tailscale/).
+Además uso `tailscale serve` y certificados TLS de Tailscale (`*.<tailnet>.ts.net`) para exponer con HTTPS algún servicio concreto (p. ej. Vaultwarden). Detalles en [tailscale/README.md](tailscale/).
 
 ## Publicación en Internet: Cloudflare Tunnel
 
