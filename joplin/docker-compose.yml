@@ -1,7 +1,7 @@
 # docker-compose.yml
 services:
   joplin:
-    image: joplin/server:latest
+    image: joplin/server:3.7.6
     container_name: joplin
     restart: unless-stopped
     ports:
