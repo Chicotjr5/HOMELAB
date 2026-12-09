@@ -46,7 +46,7 @@ En este homelab es la **capa de acceso a todos los demás servicios**: sin estar
 
 ## HTTPS y publicación (lo que uso)
 
-**Certificados TLS por equipo** (`tailscale cert`) — los usa Vaultwarden para escuchan en `https://<EQUIPO>.<TAILNET>.ts.net:8443`:
+**Certificados TLS por equipo** (`tailscale cert`) — los usa Vaultwarden para escuchar en `https://<EQUIPO>.<TAILNET>.ts.net:8443`:
 
 ```bash
 sudo tailscale cert <EQUIPO>.<TAILNET>.ts.net
@@ -58,20 +58,15 @@ sudo tailscale cert <EQUIPO>.<TAILNET>.ts.net
 tailscale serve --bg --https=443 http://127.0.0.1:5006
 ```
 
-**`tailscale funnel`** — saca un servicio a Internet público por un puerto concreto cuando quiero compartir algo puntual (p. ej. una vista del blog), sin tocar el router:
+**`tailscale funnel` (retirado)** — anteriormente se utilizó de forma puntual, pero está retirado; la única exposición pública actual a Internet pasa por **Cloudflare Tunnel** → nginx en loopback (`https://<DOMAIN>`).
 
-```bash
-tailscale funnel --bg 4321
-```
-
-> `serve` queda solo dentro de la tailnet; `funnel` es acceso público con límite de 100 GB/mes en el plan gratuito. Usar funnel solo para contenido sin datos privados.
+> `serve` queda solo dentro de la tailnet; no se expone ningún servicio privado mediante `funnel`.
 
 ## Seguridad aplicada
 
-- Ningún puerto abierto en el router: la entrada a casa es la tailnet.
-- Los servicios escuchan solo en interfaces LAN + `tailscale0`.
-- Actual Budget ni siquiera sale de localhost: se accede exclusivamente vía `serve`.
-- Certificados `*.ts.net` en lugar de Let's Encrypt (no hace falta un dominio propio).
+- Ningún puerto abierto en el router: la entrada privada a casa es la tailnet (y la exposición web pública usa exclusivamente Cloudflare Tunnel).
+- Los servicios privados son accesibles en LAN + Tailscale (o en `100.x.y.z` como BikeMe); Actual Budget escucha en `127.0.0.1:5006` y se accede exclusivamente vía `tailscale serve`.
+- Certificados `*.ts.net` en lugar de Let's Encrypt para servicios privados HTTPS dentro de la tailnet.
 
 ## Gestión
 

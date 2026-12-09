@@ -1,5 +1,7 @@
 # Portainer
 
+> **Eliminado del servidor** (contenedor, imagen y directorio `/opt/portainer` eliminados). Queda pendiente únicamente limpiar datos antiguos en `/data/portainer` si existieran. Este documento se conserva únicamente como referencia histórica.
+
 > Panel de administración web para entornos Docker. [Docs](https://docs.portainer.io) · Licencia: zlib (Community Edition es código abierto).
 
 ## Qué es

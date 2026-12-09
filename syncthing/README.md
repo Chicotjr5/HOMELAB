@@ -12,10 +12,11 @@ Syncthing sincroniza carpetas entre dispositivos cifrando el tráfico (TLS) y ha
 
 ## Para qué lo uso
 
-En el servidor corre como **servicio systemd de usuario** (no como contenedor) con `syncthing serve --no-browser`. La carpeta clave es `/data/sincronizar`, que se replica entre el servidor, mi PC y el móvil:
+En el servidor corre de forma consolidada como **servicio systemd de usuario** (`syncthing.service`, `syncthing serve --no-browser`), no como contenedor. La carpeta clave es `/data/sincronizar`, que se replica entre el servidor, mi PC y el móvil:
 
 - `/data/sincronizar/musicas` → la consume Jellyfin (montada en `/musicas`).
 - `/data/sincronizar/mundial` → biblioteca de vídeo de Jellyfin (`/mundial`).
+- `/data/sincronizar/obsidian-homelab` → bóveda de documentación técnica del homelab sincronizada entre equipos.
 
 Es decir: meto música o vídeos en el PC y al momento están en el servidor, listos para hacer streaming desde cualquier sitio vía Tailscale.
 
@@ -53,4 +54,4 @@ Es decir: meto música o vídeos en el PC y al momento están en el servidor, li
 
 ## Backups
 
-El propio Syncthing es tu backup "3-2-1 parcial" (los datos existen en 2-3 dispositivos). Aun así, conviene un volcado periódico de `/data/sincronizar` a disco externo, y guardar la config de `~/.config/syncthing` (IDs y certificados).
+El propio Syncthing aporta redundancia entre dispositivos (los datos existen en 2-3 equipos). Además, `/data/sincronizar` y `~/.local/state/syncthing` se respaldan diariamente mediante **Restic** cifrado hacia Google Drive.
