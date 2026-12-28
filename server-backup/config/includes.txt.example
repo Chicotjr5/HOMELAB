@@ -1,0 +1,43 @@
+# ==============================================================================
+# /opt/server-backup/config/includes.txt.example
+# Rutas incluidas en el backup cifrado de Restic.
+# Sustituir <USUARIO> por el usuario real del servidor.
+# ==============================================================================
+
+# Sistema propio de backup (dumps consistentes en staging, scripts, docs, configs)
+/opt/server-backup/staging
+/opt/server-backup/config
+/opt/server-backup/scripts
+/opt/server-backup/systemd
+/opt/server-backup/docs
+
+# Stacks Docker Compose (docker-compose.yml, .env y datos persistentes)
+/opt/immich
+/opt/nextcloud
+/opt/joplin
+/opt/jellyfin
+/opt/vaultwarden
+/opt/pi-hole
+
+# Web, proyectos, documentacion homelab y emulador
+/opt/proyectos
+/opt/homelab
+/opt/emulador
+
+# Datos persistentes pesados en /data
+/data/immich
+/data/nextcloud
+/data/vaultwarden
+/data/sincronizar
+
+# Proxy Nginx y Cloudflare Tunnel
+/etc/nginx
+/etc/cloudflared
+/etc/systemd/system/cloudflared.service
+/etc/systemd/system/cloudflared-update.service
+/etc/systemd/system/cloudflared-update.timer
+
+# Servicios de usuario, Syncthing y .cloudflared
+/home/<USUARIO>/.config/systemd/user
+/home/<USUARIO>/.local/state/syncthing
+/home/<USUARIO>/.cloudflared

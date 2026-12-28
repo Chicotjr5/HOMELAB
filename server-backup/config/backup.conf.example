@@ -1,0 +1,41 @@
+# ==============================================================================
+# /opt/server-backup/config/backup.conf.example
+# Plantilla de configuracion no sensible para el sistema de backup.
+# Copiar como backup.conf y ajustar los marcadores.
+# ==============================================================================
+
+HOSTNAME_TAG="<EQUIPO>"
+
+# --- Rclone / Almacenamiento remoto ---
+RCLONE_REMOTE="<RCLONE_REMOTE>"
+RCLONE_CONFIG="/etc/rclone/rclone.conf"
+
+# --- Restic ---
+RESTIC_REPOSITORY="rclone:<RCLONE_REMOTE>:<RESTIC_REPO>"
+RESTIC_PASSWORD_FILE="/etc/restic/password"
+RESTIC_COMPRESSION="auto"
+RESTIC_PACK_SIZE="64"
+
+# --- Notificaciones (opcional, no bloqueante) ---
+NOTIFY_ENV_FILE="/etc/restic/notify.env"
+
+# --- Rutas locales ---
+BASE_DIR="/opt/server-backup"
+STAGING_DIR="/opt/server-backup/staging"
+LOG_DIR="/opt/server-backup/logs"
+LOCK_FILE="/run/server-backup.lock"
+
+# Espacio minimo libre requerido en /opt (MB) antes de iniciar dumps (10 GiB)
+MIN_FREE_MB_OPT="10240"
+
+# --- Politica de retencion (restic forget --prune) ---
+KEEP_DAILY="14"
+KEEP_WEEKLY="8"
+KEEP_MONTHLY="12"
+
+# Antiguedad maxima aceptada del ultimo snapshot antes de purgar o alertar (horas)
+MAX_SNAPSHOT_AGE_HOURS="36"
+MAX_AGE_BEFORE_PRUNE_HOURS="48"
+
+# Porcentaje de bloques a verificar en comprobaciones mensuales
+VERIFY_READ_DATA_SUBSET="10%"

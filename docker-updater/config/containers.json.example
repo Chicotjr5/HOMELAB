@@ -1,0 +1,117 @@
+{
+  "global": {
+    "hostname": "<EQUIPO>",
+    "notify_env": "/etc/restic/notify.env",
+    "state_file": "/opt/docker-updater/state/state.json",
+    "log_dir": "/opt/docker-updater/logs",
+    "lock_file": "/run/docker-updater.lock",
+    "socket_path": "/run/docker-updater/updater.sock",
+    "backup_dest": "/opt/docker-updater/backups",
+    "backup_retention_count": 2,
+    "backup_retention_days": 30,
+    "min_free_gb": 2,
+    "min_free_multiplier": 2,
+    "health_timeout_seconds": 90,
+    "telegram_max_chars": 3900
+  },
+  "containers": [
+    {
+      "name": "immich_server",
+      "enabled": true,
+      "deploy_type": "compose",
+      "compose_file": "/opt/immich/docker-compose.yml",
+      "service": "immich-server",
+      "image_repo": "ghcr.io/immich-app/immich-server",
+      "tag_strategy": "floating",
+      "repo": "immich-app/immich",
+      "repo_platform": "github",
+      "tag_prefix": "v",
+      "include_in_all": true,
+      "ignore_major": true,
+      "auto_rollback_image": true,
+      "critical": false,
+      "backup_enabled": true,
+      "backup_type": "none",
+      "backup_paths": [],
+      "backup_excludes": [
+        "/data/immich/library",
+        "/data/immich/upload"
+      ],
+      "backup_retention_count": 2,
+      "backup_retention_days": 30
+    },
+    {
+      "name": "pihole",
+      "enabled": true,
+      "deploy_type": "compose",
+      "compose_file": "/opt/pi-hole/docker-compose.yml",
+      "service": "pihole",
+      "image_repo": "docker.io/pihole/pihole",
+      "tag_strategy": "pinned",
+      "repo": "pi-hole/docker-pi-hole",
+      "repo_platform": "github",
+      "tag_prefix": "",
+      "include_in_all": true,
+      "ignore_major": false,
+      "auto_rollback_image": true,
+      "critical": true,
+      "backup_enabled": true,
+      "backup_type": "db_dump",
+      "backup_db": {
+        "engine": "sqlite",
+        "sqlite_files": [
+          "/opt/pi-hole/etc-pihole/gravity.db",
+          "/opt/pi-hole/etc-pihole/pihole-FTL.db"
+        ]
+      },
+      "backup_paths": [
+        "/opt/pi-hole/etc-pihole",
+        "/opt/pi-hole/etc-dnsmasq.d"
+      ],
+      "backup_excludes": [
+        "gravity.db",
+        "gravity.db-*",
+        "gravity_old.db",
+        "pihole-FTL.db",
+        "pihole-FTL.db-*",
+        "macvendor.db"
+      ],
+      "backup_retention_count": 2,
+      "backup_retention_days": 30
+    },
+    {
+      "name": "vaultwarden",
+      "enabled": true,
+      "deploy_type": "compose",
+      "compose_file": "/opt/vaultwarden/docker-compose.yml",
+      "service": "vaultwarden",
+      "image_repo": "docker.io/vaultwarden/server",
+      "tag_strategy": "pinned",
+      "repo": "dani-garcia/vaultwarden",
+      "repo_platform": "github",
+      "tag_prefix": "",
+      "include_in_all": true,
+      "ignore_major": true,
+      "auto_rollback_image": true,
+      "critical": true,
+      "backup_enabled": true,
+      "backup_type": "db_dump",
+      "backup_db": {
+        "engine": "sqlite",
+        "sqlite_files": [
+          "/data/vaultwarden/db.sqlite3"
+        ]
+      },
+      "backup_paths": [
+        "/data/vaultwarden"
+      ],
+      "backup_excludes": [
+        "db.sqlite3",
+        "db.sqlite3-*",
+        "icon_cache"
+      ],
+      "backup_retention_count": 2,
+      "backup_retention_days": 30
+    }
+  ]
+}

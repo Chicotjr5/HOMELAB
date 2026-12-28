@@ -11,6 +11,12 @@ work/
 etc-pihole/
 etc-dnsmasq.d/
 config/
+!server-backup/config/
+server-backup/config/*
+!server-backup/config/*.example
+!docker-updater/config/
+docker-updater/config/*
+!docker-updater/config/*.example
 cache/
 
 # Certificados y claves TLS

@@ -1,0 +1,32 @@
+# ==============================================================================
+# /opt/server-backup/config/excludes.txt.example
+# Exclusiones justificadas del backup de Restic.
+# ==============================================================================
+
+# Directorio vivo de PostgreSQL de Immich (respaldado con pg_dumpall en staging/immich/)
+/opt/immich/postgres
+
+# Resto de migracion antigua de PostgreSQL (obsoleto)
+/opt/immich/postgres-pg14-old
+
+# Directorio vivo de PostgreSQL de Joplin (respaldado con pg_dump -Fc en staging/joplin/)
+/opt/joplin/data/postgres
+
+# Dumps internos antiguos de Immich (redundantes con staging/immich/)
+/data/immich/backups
+
+# Cache transitoria/regenerable de Jellyfin
+/opt/jellyfin/cache
+
+# Cache y logs regenerables del emulador
+/opt/emulador/cache
+/opt/emulador/logs
+
+# Logs locales del sistema de backup (cambian durante la ejecucion)
+/opt/server-backup/logs
+
+# Directorio raiz de Docker movido desde /var/lib/docker (imagenes regenerables)
+/opt/docker
+
+# Archivo swap movido desde /swap.img
+/opt/swap.img
