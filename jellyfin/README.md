@@ -47,8 +47,9 @@ En mi servidor monto dos bibliotecas desde `/data/sincronizar` (la carpeta que s
 
 ## Backups
 
-Carpeta `./config` (usuarios, bibliotecas y base de datos de metadatos), respaldada diariamente con **Restic** cifrado hacia Google Drive previa copia consistente de sus bases SQLite con `sqlite3 .backup`. Los medios no se tocan: se sincronizan con Syncthing.
+Carpeta `./config` (usuarios, bibliotecas y base de datos de metadatos), respaldada diariamente con **Restic** cifrado hacia Google Drive previa copia consistente de sus bases SQLite con `sqlite3 .backup` (ver [server-backup/](../server-backup/)). Las actualizaciones semanales se gestionan con [docker-updater/](../docker-updater/). Los medios no se tocan: se sincronizan con Syncthing.
 
 ## Registro de cambios
 
+- 2026-12-28: documentación alineada con el sistema de backups (`server-backup/`) y actualizador semanal (`docker-updater/`).
 - 2026-12-09: imagen fijada en `jellyfin/jellyfin:12.4` y copia consistente diaria con `sqlite3 .backup` + Restic.

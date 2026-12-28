@@ -1,0 +1,14 @@
+[Unit]
+Description=Check Docker Container Updates and Notify Telegram
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Environment=UPDATER_BASE_DIR=/opt/docker-updater
+Environment=CONFIG_FILE=/opt/docker-updater/config/containers.json
+ExecStart=/opt/docker-updater/scripts/check-updates.sh --notify --trigger weekly
+Nice=10
+IOSchedulingClass=idle

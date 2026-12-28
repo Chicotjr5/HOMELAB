@@ -52,10 +52,11 @@ En este homelab es la **capa de acceso a todos los demás servicios**: sin estar
 sudo tailscale cert <EQUIPO>.<TAILNET>.ts.net
 ```
 
-**`tailscale serve`** — publica un servicio de localhost con HTTPS dentro de la tailnet. Con él expongo Actual Budget (que va ligado a `127.0.0.1:5006` a propósito):
+**`tailscale serve`** — permite publicar un servicio ligado a loopback con HTTPS interno dentro de la tailnet cuando se necesita (actualmente no hay reglas activas tras retirar los servicios que lo utilizaban):
 
 ```bash
-tailscale serve --bg --https=443 http://127.0.0.1:5006
+tailscale serve --bg --https=443 http://127.0.0.1:<PUERTO_LOCAL>
+tailscale serve status
 ```
 
 **`tailscale funnel` (retirado)** — anteriormente se utilizó de forma puntual, pero está retirado; la única exposición pública actual a Internet pasa por **Cloudflare Tunnel** → nginx en loopback (`https://<DOMAIN>`).
@@ -65,7 +66,7 @@ tailscale serve --bg --https=443 http://127.0.0.1:5006
 ## Seguridad aplicada
 
 - Ningún puerto abierto en el router: la entrada privada a casa es la tailnet (y la exposición web pública usa exclusivamente Cloudflare Tunnel).
-- Los servicios privados son accesibles en LAN + Tailscale (o en `100.x.y.z` como BikeMe); Actual Budget escucha en `127.0.0.1:5006` y se accede exclusivamente vía `tailscale serve`.
+- Los servicios privados son accesibles en LAN + Tailscale (o exclusivamente en `<TAILSCALE_IP>`, como BikeMe).
 - Certificados `*.ts.net` en lugar de Let's Encrypt para servicios privados HTTPS dentro de la tailnet.
 
 ## Gestión

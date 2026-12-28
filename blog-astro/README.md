@@ -70,12 +70,10 @@ Como portfolio personal público desde el homelab: `https://<DOMAIN>` (con redir
 | Demo BikeMe | `https://<DOMAIN>/bikeme/` (estático dentro de `<RUTA_DIST>`) |
 | Retro-games | `https://<DOMAIN>/retro-games/` → proxy a `127.0.0.1:3000` |
 
-## Alternativa con Docker
+## Notas de despliegue
 
-Si se prefiere no tocar el nginx del host, [docker-compose.yml](docker-compose.yml) levanta el `dist/` en un contenedor `nginx:alpine` en el puerto **4321** (`docker compose up -d`). En ese caso basta con cambiar el `service:` del ingress del tunnel a `http://localhost:4321`.
-
-> **2026-10-10 / 2026-12-09:** el contenedor `astro-blog-1` fue eliminado del servidor. El sitio público actual es el portfolio estático en Astro 7 servido por nginx en loopback desde `<RUTA_DIST>`, con CSP estricta, bloqueo de dotfiles y sin `sub_filter` en `/retro-games/`.
+> **2026-10-10 / 2026-12-09 / 2026-12-28:** el contenedor `astro-blog-1` y el antiguo `docker-compose.yml` se eliminaron del servidor y del repositorio. El sitio público actual es el portfolio estático en Astro 7 servido directamente por nginx en loopback desde `<RUTA_DIST>`, con CSP estricta, bloqueo de dotfiles y sin `sub_filter` en `/retro-games/`.
 
 ## Backups
 
-El código fuente del portfolio y la configuración de `/etc/nginx` y `/etc/cloudflared` se incluyen en el backup diario cifrado con **Restic** hacia Google Drive; `dist/` es reproducible con `npm run build`. Del tunnel solo se conserva el fichero de credenciales (`/etc/cloudflared/<UUID>.json`): si se pierde, se regenera con `cloudflared tunnel create`.
+El código fuente del portfolio y la configuración de `/etc/nginx` y `/etc/cloudflared` se incluyen en el backup diario cifrado con **Restic** hacia Google Drive (ver [server-backup/](../server-backup/)); `dist/` es reproducible con `npm run build`. Del tunnel solo se conserva el fichero de credenciales (`/etc/cloudflared/<UUID>.json`): si se pierde, se regenera con `cloudflared tunnel create`.

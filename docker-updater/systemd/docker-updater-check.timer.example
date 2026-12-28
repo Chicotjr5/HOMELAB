@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly Docker Container Update Check (Sunday 08:00 Europe/Madrid)
+
+[Timer]
+OnCalendar=Sun *-*-* 08:00:00 Europe/Madrid
+Persistent=true
+RandomizedDelaySec=120
+Unit=docker-updater-check.service
+
+[Install]
+WantedBy=timers.target

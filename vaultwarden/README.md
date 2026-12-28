@@ -58,9 +58,10 @@ Es el servidor de mi cofre de Bitwarden en el portátil y el móvil, accesible s
 
 Carpeta `/data/vaultwarden` (SQLite `db.sqlite3`, `rsa_key.pem` y adjuntos). Sin ella no hay cofre: copia cifrada fuera del servidor.
 
-> **Estado (2026-12-09):** imagen actualizada a `vaultwarden/server:1.37.5` y respaldada diariamente de forma automática mediante copia consistente con `sqlite3 .backup` hacia staging + **Restic** cifrado a Google Drive.
+> **Estado (2026-12-28):** imagen actualizada a `vaultwarden/server:1.38.0` y respaldada diariamente de forma automática mediante copia consistente con `sqlite3 .backup` hacia staging + **Restic** cifrado a Google Drive (ver [server-backup/](../server-backup/)). Las actualizaciones semanales se gestionan con [docker-updater/](../docker-updater/).
 
 ## Registro de cambios
 
+- 2026-12-28: actualizado a `vaultwarden/server:1.38.0`.
 - 2026-12-09: actualizado a `1.37.5` y automatizado el backup consistente diario (`sqlite3 .backup` + Restic).
 - 2026-10-10: eliminado el antiguo script `bw-backup.sh` que contenía credenciales en claro.

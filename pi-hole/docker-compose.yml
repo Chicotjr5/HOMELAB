@@ -1,12 +1,12 @@
 services:
   pihole:
     container_name: pihole
-    image: pihole/pihole:2026.11.0
+    image: pihole/pihole:2026.12.0
     ports:
       - "53:53/tcp"
       - "53:53/udp"
-      - "8080:80/tcp"     # puerto 80 del host ocupado por un socket huérfano
-      - "9443:443/tcp"    # 443 tampoco disponible -> exponemos en 9443
+      - "8080:80/tcp"     # puerto 80 reservado en loopback para nginx + Cloudflare Tunnel
+      - "9443:443/tcp"    # 443 reservado -> exponemos la UI HTTPS en 9443
     environment:
       TZ: 'Europe/Madrid'
       FTLCONF_webserver_api_password: '${PIHOLE_WEBPASSWORD}'

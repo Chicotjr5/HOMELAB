@@ -1,0 +1,23 @@
+{
+  "agy-telegram-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 /usr/local/lib/agy-telegram-guard/hook.py",
+        "timeout": 65
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /usr/local/lib/agy-telegram-guard/hook.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Temporizador de backup diario (03:00 AM)
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+RandomizedDelaySec=5m
+Persistent=true
+Unit=server-backup.service
+
+[Install]
+WantedBy=timers.target

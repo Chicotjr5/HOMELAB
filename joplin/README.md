@@ -48,9 +48,10 @@ Es el destino de sincronización de Joplin en mi PC y mi móvil (misma tailnet):
 
 ## Backups
 
-Carpeta `./data/postgres` con volcado diario consistente (`pg_dump -Fc`) incluido en la copia cifrada de **Restic** hacia Google Drive, además de la exportación periódica de las notas desde la app.
+Carpeta `./data/postgres` con volcado diario consistente (`pg_dump -Fc`) incluido en la copia cifrada de **Restic** hacia Google Drive (ver [server-backup/](../server-backup/)), además de la exportación periódica de las notas desde la app. Las actualizaciones semanales se gestionan con [docker-updater/](../docker-updater/).
 
 ## Registro de cambios
 
+- 2026-12-28: actualizado a `joplin/server:3.8.1` (`postgres:15`).
 - 2026-12-09: imagen fijada en `joplin/server:3.7.6` y volcado diario automatizado con `pg_dump -Fc` + Restic.
 - 2026-10-10: la contraseña de la base de datos (`POSTGRES_PASSWORD`) pasa de `docker-compose.yml` a `.env` como `JOPLIN_DB_PASSWORD`, con permisos 600. Migración verificada; instalada el 2026-10-11. Ver [registro del homelab](../README.md#registro-de-cambios).

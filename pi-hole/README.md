@@ -16,7 +16,7 @@ Pi-hole actúa como servidor DNS (y ahora también DHCP) para toda la red domés
 
 Es el DNS de mi red local: todos los dispositivos apuntan al servidor y así no se cargan anuncios ni rastreadores. Además lo uso para resolver nombres internos y como punto único para auditar qué domina cada dispositivo (dashboard de consultas).
 
-En mi servidor el panel web no está en el puerto 80 (ocupado por otro proceso), sino en el **8080**, y el 443 en el **9443**.
+En mi servidor el panel web no está en el puerto 80 (reservado en loopback para nginx + Cloudflare Tunnel), sino en el **8080**, y el 443 en el **9443**.
 
 ## Instalación
 
@@ -56,9 +56,10 @@ En mi servidor el panel web no está en el puerto 80 (ocupado por otro proceso),
 
 ## Backups
 
-Copiar `etc-pihole/` (contiene listas, grupos, ajustes y la base de datos de consultas). El respaldo diario automático incluye copia consistente de sus bases SQLite con `sqlite3 .backup` y subida cifrada con **Restic** a Google Drive.
+Copiar `etc-pihole/` (contiene listas, grupos, ajustes y la base de datos de consultas). El respaldo diario automático incluye copia consistente de sus bases SQLite con `sqlite3 .backup` y subida cifrada con **Restic** a Google Drive (ver [server-backup/](../server-backup/)). Las actualizaciones semanales se gestionan con [docker-updater/](../docker-updater/).
 
 ## Registro de cambios
 
+- 2026-12-28: actualizado a `pihole/pihole:2026.12.0`.
 - 2026-12-09: actualizado a `pihole/pihole:2026.11.0` y copia consistente diaria de SQLite + Restic.
 - 2026-10-10: la contraseña de la web/API (`FTLCONF_webserver_api_password`) pasa de `docker-compose.yml` a `.env` como `PIHOLE_WEBPASSWORD`, con permisos 600. Migración verificada; instalada el 2026-10-11. Ver [registro del homelab](../README.md#registro-de-cambios).

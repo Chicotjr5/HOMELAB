@@ -1,0 +1,31 @@
+[Unit]
+Description=Antigravity Remote Control Telegram Guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+EnvironmentFile=/etc/restic/notify.env
+Environment=GUARD_TARGET_USER=<USUARIO>
+Environment=GUARD_LOG_DIR=/home/<USUARIO>/.gemini/antigravity-cli/log
+Environment=GUARD_SOCKET_PATH=/run/agy-telegram-guard/guard.sock
+Environment=GUARD_SESSION_DIR=/opt
+Environment=GUARD_AGY_BIN=/home/<USUARIO>/.local/bin/agy
+Environment=GUARD_MAX_FREE_SESSIONS=2
+Environment=GUARD_MAX_TOTAL_SESSIONS=3
+Environment=GUARD_AUTH_TTL_SECONDS=3600
+Environment=PYTHONUNBUFFERED=1
+RuntimeDirectory=agy-telegram-guard
+RuntimeDirectoryMode=0755
+ExecStart=/usr/bin/python3 /usr/local/lib/agy-telegram-guard/guard_daemon.py
+Restart=always
+RestartSec=3
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

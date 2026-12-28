@@ -1,0 +1,10 @@
+[Unit]
+Description=Temporizador semanal de mantenimiento Restic (domingos 04:30 AM)
+
+[Timer]
+OnCalendar=Sun *-*-* 04:30:00
+Persistent=true
+Unit=server-backup-maintenance.service
+
+[Install]
+WantedBy=timers.target

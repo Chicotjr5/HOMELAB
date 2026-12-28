@@ -31,11 +31,7 @@ Es decir: meto música o vídeos en el PC y al momento están en el servidor, li
 
    La unidad de usuario ejecuta `syncthing serve --no-browser`; el binario oficial también puede instalarse desde el repo de syncthing.
 
-2. Abrir la UI en `http://127.0.0.1:8384` (solo escucha en localhost por seguridad). Desde otro equipo, hacer port-forwarding por SSH o Tailscale:
-
-   ```bash
-   tailscale serve --bg --https=8443 http://127.0.0.1:8384
-   ```
+2. Abrir la UI en `http://<LAN_IP>:8384` (o `http://<TAILSCALE_IP>:8384`, según la dirección configurada en `config.xml`). Si la vinculas solo a loopback (`127.0.0.1:8384`), accede mediante port-forwarding por SSH o `tailscale serve`.
 
 3. Añadir el ID de dispositivo de cada equipo (PC, móvil) y aceptar el enlace en ambos lados.
 
@@ -43,15 +39,14 @@ Es decir: meto música o vídeos en el PC y al momento están en el servidor, li
 
 5. En el móvil (app **Syncthing-Fork** para Android) enlazar con el ID del servidor y montar la misma carpeta.
 
-> Alternativa contenedor: `docker-compose.yml` en esta carpeta deja el mismo servicio en Docker con la UI en el 8384.
-
 ## Acceso
 
 | Qué | Dónde |
 |---|---|
-| UI web | `http://127.0.0.1:8384` (localhost / túnel Tailscale) |
+| UI web | `http://<LAN_IP>:8384` / `http://<TAILSCALE_IP>:8384` |
+| Sincronización P2P | `22000` (TCP/QUIC) |
 | Datos | `/data/sincronizar` |
 
 ## Backups
 
-El propio Syncthing aporta redundancia entre dispositivos (los datos existen en 2-3 equipos). Además, `/data/sincronizar` y `~/.local/state/syncthing` se respaldan diariamente mediante **Restic** cifrado hacia Google Drive.
+El propio Syncthing aporta redundancia entre dispositivos (los datos existen en 2-3 equipos). Además, `/data/sincronizar` y `~/.local/state/syncthing` se respaldan diariamente mediante **Restic** cifrado hacia Google Drive (ver [server-backup/](../server-backup/)).

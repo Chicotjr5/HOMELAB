@@ -13,7 +13,7 @@ Immich es el reemplazo autoalojado de referencia para Google Fotos: apps móvile
 
 ## Para qué lo uso
 
-Copia automática de las fotos del móvil al servidor (150 GB+ de fotos que no quiero en manos de Google) con búsqueda por personas, sitios y contenido, y álbumes compartidos con la familia. Uso la versión `v3` con el servicio de machine learning en CPU.
+Copia automática de las fotos del móvil al servidor (150 GB+ de fotos que no quiero en manos de Google) con búsqueda por personas, sitios y contenido, y álbumes compartidos con la familia. Uso la versión `v4` con el servicio de machine learning en CPU.
 
 ## Instalación
 
@@ -48,10 +48,11 @@ Copia automática de las fotos del móvil al servidor (150 GB+ de fotos que no q
 
 ## Backups
 
-Lo crítico: `/data/immich` (originales) y el volcado de Postgres (`pg_dumpall` del contenedor `immich_postgres`). Restaurar la DB es imprescindible para no perder índices, caras y álbumes. El backup diario se realiza de forma automática mediante `pg_dumpall` hacia staging + **Restic** cifrado a Google Drive.
+Lo crítico: `/data/immich` (originales) y el volcado de Postgres (`pg_dumpall` del contenedor `immich_postgres`). Restaurar la DB es imprescindible para no perder índices, caras y álbumes. El backup diario se realiza de forma automática mediante `pg_dumpall` hacia staging + **Restic** cifrado a Google Drive (ver [server-backup/](../server-backup/)), y las actualizaciones semanales pasan por [docker-updater/](../docker-updater/).
 
 ## Registro de cambios
 
+- 2026-12-28: migración completada a `v4` (Postgres `19-vectorchord1.5.0` + Valkey `9.2.2`), añadido volumen `./cache:/cache` y unificada referencia `DB_POSTGRES_PASSWORD` en `docker-compose.yml`.
 - 2026-12-09: migración completada a `v3` (Postgres `15-vectorchord0.4.3-pgvectors0.2.0` + Valkey `9.2.0`) y copia diaria automatizada con `pg_dumpall` + Restic.
 - 2026-10-10: la contraseña inicial de Postgres (`POSTGRES_PASSWORD` del servicio `database`) pasa de `docker-compose.yml` a `.env` como `DB_POSTGRES_PASSWORD`, con permisos 600. Migración verificada; instalada el 2026-10-11. Ver [registro del homelab](../README.md#registro-de-cambios).
 - Aviso: el `.env` tiene además `DB_PASSWORD`, distinta, que usa el servidor para conectarse. Postgres solo usa la inicial al crear la base de datos. No se han unificado para no cambiar la configuración en marcha.

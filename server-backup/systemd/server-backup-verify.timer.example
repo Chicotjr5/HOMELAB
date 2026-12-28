@@ -1,0 +1,10 @@
+[Unit]
+Description=Temporizador mensual de verificacion Restic (dia 1 a las 05:30 AM)
+
+[Timer]
+OnCalendar=*-*-01 05:30:00
+Persistent=true
+Unit=server-backup-verify.service
+
+[Install]
+WantedBy=timers.target
